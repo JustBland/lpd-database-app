@@ -1,0 +1,205 @@
+:root {
+  --bg: #0F172A;
+  --hero-bg: #162033;
+  --surface: #1E293B;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --accent: #3B82F6;
+  --accent-hover: #60A5FA;
+  --border: #334155;
+}
+
+html {
+    box-sizing: border-box;
+    margin: 0 auto;
+    width: 75%;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background-color: var(--surface);
+    min-height: 100dvh;
+}
+
+#header {
+    display: flex;
+    gap: 1rem;
+    padding: 10px 20px;
+    background-color: var(--border);
+    font-weight: bold;
+    justify-content: center;
+    border-bottom: 1px solid var(--accent);
+}
+
+#header a {
+    color: var(--accent);
+    text-decoration: none;
+    transition-duration: 0.3s;
+}
+
+#header a:hover {
+    color: var(--accent-hover);
+}
+
+main {
+    margin: auto;
+    width: 95%;
+}
+
+h1 {
+    padding: 3px 0px;
+}
+
+h2 {
+    padding: 3px 0px;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background-color: var(--text-muted);
+    margin: 24px 0;
+}
+
+
+#welcome {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    align-items: center;
+    width: 75%;
+}
+
+#welcome p {
+    width: 75%;
+    line-height: 1.15;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.portal-card {
+    display: block;
+    padding: 24px;
+    background-color: var(--border);
+    border: 1px solid #d1d5db;
+    text-decoration: none;
+    color: var(--text);
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.portal-card h3 {
+    font-size: 22px;
+    margin: 0 0 12px 0;
+}
+
+.portal-card p {
+    line-height: 1.5;
+}
+
+.portal-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    border-top: 1px solid #d1d5db;
+}
+
+#entryForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#entryForm label{
+    margin-bottom: 2px;
+}
+
+#entryForm input {
+    width: 25%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    padding: 5px 10px;
+    font-size: 1rem;
+    border: 1.5px solid #ccc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#entryForm input:focus {
+    outline: none;
+    border-color: #0057ff;
+    box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.15);
+}
+
+#entryForm button {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    width: 25%;
+    margin-top: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#entryForm button:hover {
+    background-color: #1d4ed8;
+}
+
+#records table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#records th {
+    background-color: var(--border);
+    color: white;
+}
+
+#records th, #records td {
+    padding: 12px;
+    text-align: left;
+}
+
+#records tbody tr:nth-child(odd) {
+    background-color: var(--hero-bg);
+}
+
+#records tbody tr:nth-child(even) {
+    background-color: var(--bg);
+}
+
+#records .edit-btn {
+    background-color: #2563eb;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    margin-right: 10px;
+}
+
+#records .delete-btn {
+    background-color: #dc2626;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    margin-left: 10px;
+}
+
+#records .edit-btn:hover {
+    background-color: #1d4ed8;
+}
+
+#records .delete-btn:hover {
+    background-color: #b91c1c;
+}

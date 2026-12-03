@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPD Evidence Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="evidence.js" defer></script>
+</head>
+
+<body>
+    <nav id="header">
+        <a href="index.html">Home</a>
+        <a href="positions.html">Positions</a>        
+        <a href="officers.html">Officers</a>
+        <a href="cases.html">Cases</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="checkouts.html">Checkouts</a>
+    </nav>
+
+    <main>
+        <h1>Evidence Management</h1>
+        <hr />
+
+        <!-- Submission fields for new entry -->
+        <section id="createEntry">
+            <h2>Submit or Edit Evidence</h2>
+
+            <form id="entryForm">
+                <label for="type">Evidence Type</label>
+                <input type="text" id="type"
+                       maxlength="50" required>
+
+                <label for="OID">Officer ID</label>
+                <input type="number" id="OID"
+                       min="1" required>
+
+                <label for="CID">Case ID</label>
+                <input type="number" id="CID"
+                       min="1" required>
+
+                <label for="sub_date">Submission Date</label>
+                <input type="date" id="sub_date" required>
+
+                <button type="submit">Save Evidence</button>
+                <button type="button" id="cancel">Cancel</button>
+            </form>
+        </section>
+
+        <!-- Display database data for evidence table-->
+        <hr />
+        <section id="records">
+            <h2>Evidence Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Evidence ID</th>
+                        <th>Type</th>
+                        <th>Officer ID</th>
+                        <th>Case ID</th>
+                        <th>Submission Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="evidenceTable">
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

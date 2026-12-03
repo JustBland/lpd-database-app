@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPD Position Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="positions.js" defer></script>
+</head>
+
+<body>
+    <nav id="header">
+        <a href="index.html">Home</a>
+        <a href="positions.html">Positions</a>        
+        <a href="officers.html">Officers</a>
+        <a href="cases.html">Cases</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="checkouts.html">Checkouts</a>
+    </nav>
+
+    <main>
+        <h1>Position Management</h1>
+        <hr />
+
+        <!-- Create and Update -->
+        <section id="createEntry">
+            <h2>Create or Edit Position</h2>
+
+            <form id="entryForm">
+                <label for="title">Title</label>
+                <input type="text" id="title"
+                       maxlength="50" required>
+
+                <label for="checkout_priv">Checkout Privilege</label>
+                <input type="number" id="checkout_priv"
+                       min="0" max="1" required>
+
+                <label for="submit_priv">Submission Privilege</label>
+                <input type="number" id="submit_priv"
+                       min="0" max="1" required>
+
+                <label for="months_to_increase">Months to Increase</label>
+                <input type="number" id="months_to_increase"
+                       min="0" required>
+
+                <button type="submit">Save Position</button>
+                <button type="button" id="cancel">Cancel</button>
+            </form>
+        </section>
+
+        <!-- Read and Delete -->
+        <hr />
+        <section id="records">
+            <h2>Position Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Checkout Privilege</th>
+                        <th>Submission Privilege</th>
+                        <th>Months to Increase</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="positionsTable">
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPD Case Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="cases.js" defer></script>
+</head>
+
+<body>
+    <nav id="header">
+        <a href="index.html">Home</a>
+        <a href="positions.html">Positions</a>        
+        <a href="officers.html">Officers</a>
+        <a href="cases.html">Cases</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="checkouts.html">Checkouts</a>
+    </nav>
+
+    <main>
+        <h1>Case Management</h1>
+        <hr />
+
+        <!-- Create and Update -->
+        <section id="createEntry">
+            <h2>Submit or Edit Case</h2>
+
+            <form id="entryForm">
+                <label for="status">Status</label>
+                <input type="text" id="status"
+                       maxlength="50" required>
+
+                <label for="opening_oid">Opening Officer</label>
+                <input type="number" id="opening_oid"
+                       min="1" required>
+
+                <label for="working_oid">Officer Working</label>
+                <input type="number" id="working_oid"
+                       min="1">
+
+                <label for="date_open">Date Opened</label>
+                <input type="date" id="date_open"
+                       required>
+
+                <label for="date_close">Date Closed</label>
+                <input type="date" id="date_close">
+
+                <button type="submit">Save Case</button>
+                <button type="button" id="cancel">Cancel</button>
+            </form>
+        </section>
+
+        <!-- Read and Delete -->
+         <hr />
+        <section id="records">
+            <h2>Case Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Case ID</th>
+                        <th>Status</th>
+                        <th>Opening Officer</th>
+                        <th>Officer Working</th>
+                        <th>Date Opened</th>
+                        <th>Date Closed</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="casesTable">
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

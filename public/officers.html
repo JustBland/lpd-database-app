@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPD Officer Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="officers.js" defer></script>
+</head>
+
+<body>
+    <nav id="header">
+        <a href="index.html">Home</a>
+        <a href="positions.html">Positions</a>        
+        <a href="officers.html">Officers</a>
+        <a href="cases.html">Cases</a>
+        <a href="evidence.html">Evidence</a>
+        <a href="checkouts.html">Checkouts</a>
+    </nav>
+
+    <main>
+        <h1>Officer Management</h1>
+        <hr />
+
+        <!-- Create and Update -->
+        <section id="createEntry">
+            <h2>Submit or Edit Officer</h2>
+
+            <form id="entryForm">
+                <label for="name">Name</label>
+                <input type="text" id="name"
+                       maxlength="50" required>
+
+                <label for="title">Title</label>
+                <input type="text" id="title"
+                       maxlength="50" required>
+
+                <label for="date_hired">Date Hired</label>
+                <input type="date" id="date_hired">
+
+                <button type="submit">Save Officer</button>
+                <button type="button" id="cancel">Cancel</button>
+            </form>
+        </section>
+
+        <!-- Read and Delete -->
+         <hr />
+        <section id="records">
+            <h2>Officer Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Officer ID</th>
+                        <th>Name</th>
+                        <th>Title</th>
+                        <th>Date Hired</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="officersTable">
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
