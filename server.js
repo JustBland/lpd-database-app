@@ -19,7 +19,40 @@ app.use(express.static(
 // ------------------------
 // EVIDENCE ENDPOINTS
 // ------------------------
-// Create
+
+//Create
+
+app.post("/api/evidence", async (req, res) => {
+    const { type, OID, CID, sub_date } = req.body;
+
+    try {
+        const result = await db.execute(
+            `INSERT INTO evidence (type, OID, CID, sub_date)
+             SELECT ?, o.OID, ?, ?
+             FROM officers o
+             JOIN positions p ON p.title = o.title
+             WHERE o.OID = ?
+               AND p.submit_priv = TRUE
+               AND ? >= DATE_ADD(o.date_hired, INTERVAL p.months_to_increase MONTH)`,
+            [type, CID, sub_date, OID, sub_date]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(400).json({
+                error: "This officer does not have submission privileges on that date."
+            });
+        }
+
+        res.status(201).json({
+            message: "Evidence submitted",
+            EID: result.insertId
+        });
+    } catch (err) {
+        res.status(400).json({ error: err.message });
+    }
+});
+
+/* Create before privelage restrictions
 app.post("/api/evidence", async (req, res) => {
     const { type, OID, CID, sub_date } = req.body;
 
@@ -39,8 +72,10 @@ app.post("/api/evidence", async (req, res) => {
         res.status(400).json({ error: err.message });
     }
 });
+*/
 
 // Read
+
 app.get("/api/evidence", async (req, res) => {
     try {
         const rows = await db.execute(
@@ -53,7 +88,40 @@ app.get("/api/evidence", async (req, res) => {
     }
 });
 
-// Update
+//Update
+
+app.put("/api/evidence/:id", async (req, res) => {
+    const id = req.params.id;
+    const { type, OID, CID, sub_date } = req.body;
+
+    try {
+        const result = await db.execute(
+            `UPDATE evidence e
+             JOIN officers o ON o.OID = ?
+             JOIN positions p ON p.title = o.title
+             SET e.type = ?, e.OID = o.OID, e.CID = ?, e.sub_date = ?
+             WHERE e.EID = ?
+               AND p.submit_priv = TRUE
+               AND ? >= DATE_ADD(o.date_hired, INTERVAL p.months_to_increase MONTH)`,
+            [OID, type, CID, sub_date, id, sub_date]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(400).json({
+                error: "Evidence not found, or this officer does not have submission privileges on that date."
+            });
+        }
+
+        res.json({
+            message: "Update processed",
+            affectedRows: result.affectedRows
+        });
+    } catch (err) {
+        res.status(400).json({ error: err.message });
+    }
+});
+
+/*Update before privelage restriction
 app.put("/api/evidence/:id", async (req, res) => {
     const id = req.params.id;
     const { type, OID, CID, sub_date } = req.body;
@@ -75,6 +143,7 @@ app.put("/api/evidence/:id", async (req, res) => {
         res.status(400).json({ error: err.message });
     }
 });
+*/
 
 // Delete
 app.delete("/api/evidence/:id", async (req, res) => {
@@ -99,6 +168,38 @@ app.delete("/api/evidence/:id", async (req, res) => {
 // CHECKOUT ENDPOINTS
 // ------------------------
 // Create
+
+app.post("/api/checkouts", async (req, res) => {
+    const { EID, OID, date_out, date_in } = req.body;
+
+    try {
+        const result = await db.execute(
+            `INSERT INTO checkouts (EID, OID, date_out, date_in)
+             SELECT ?, o.OID, ?, ?
+             FROM officers o
+             JOIN positions p ON p.title = o.title
+             WHERE o.OID = ?
+               AND p.checkout_priv = TRUE
+               AND ? >= DATE_ADD(o.date_hired, INTERVAL p.months_to_increase MONTH)`,
+            [EID, date_out, date_in || null, OID, date_out]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(400).json({
+                error: "This officer does not have checkout privileges on that date."
+            });
+        }
+
+        res.status(201).json({
+            message: "Checkout submitted",
+            CO_NUM: result.insertId
+        });
+    } catch (err) {
+        res.status(400).json({ error: err.message });
+    }
+});
+
+/*Create before adding privelege restriction
 app.post("/api/checkouts", async (req, res) => {
     const { EID, OID, date_out, date_in } = req.body;
 
@@ -118,6 +219,7 @@ app.post("/api/checkouts", async (req, res) => {
         res.status(400).json({ error: err.message });
     }
 });
+*/
 
 // Read
 app.get("/api/checkouts", async (req, res) => {
@@ -132,7 +234,37 @@ app.get("/api/checkouts", async (req, res) => {
     }
 });
 
-// Update
+//Update 
+
+app.put("/api/checkouts/:id", async (req, res) => {
+    const id = req.params.id;
+    const { EID, OID, date_out, date_in } = req.body;
+
+    try {
+        const result = await db.execute(
+            `UPDATE checkouts c
+             JOIN officers o ON o.OID = ?
+             JOIN positions p ON p.title = o.title
+             SET c.EID = ?, c.OID = o.OID, c.date_out = ?, c.date_in = ?
+             WHERE c.CO_NUM = ?
+               AND p.checkout_priv = TRUE
+               AND ? >= DATE_ADD(o.date_hired, INTERVAL p.months_to_increase MONTH)`,
+            [OID, EID, date_out, date_in || null, id, date_out]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(400).json({
+                error: "Checkout not found, or this officer does not have checkout privileges on that date."
+            });
+        }
+
+        res.json({ message: "Checkout updated" });
+    } catch (err) {
+        res.status(400).json({ error: err.message });
+    }
+});
+
+/*Update before having privelege restriction
 app.put("/api/checkouts/:id", async (req, res) => {
     const id = req.params.id;
     const { EID, OID, date_out, date_in } = req.body;
@@ -154,6 +286,8 @@ app.put("/api/checkouts/:id", async (req, res) => {
         res.status(400).json({ error: err.message });
     }
 });
+*/
+
 
 // Delete
 app.delete("/api/checkouts/:id", async (req, res) => {
@@ -173,6 +307,7 @@ app.delete("/api/checkouts/:id", async (req, res) => {
         res.status(400).json({ error: err.message });
     }
 });
+
 
 // ------------------------
 // OFFICERS ENDPOINTS
