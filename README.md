@@ -11,7 +11,7 @@ This is a database project for CMPS 460 at UL Lafayette, taught by Dr. Aminul Is
 - MariaDB
 - SQL
 
-## Prerequesites
+## Prerequisites
 
 - Node.js and npm
 - XAMPP
