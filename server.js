@@ -19,9 +19,7 @@ app.use(express.static(
 // ------------------------
 // EVIDENCE ENDPOINTS
 // ------------------------
-
 //Create
-
 app.post("/api/evidence", async (req, res) => {
     const { type, OID, CID, sub_date } = req.body;
 
@@ -52,30 +50,7 @@ app.post("/api/evidence", async (req, res) => {
     }
 });
 
-/* Create before privelage restrictions
-app.post("/api/evidence", async (req, res) => {
-    const { type, OID, CID, sub_date } = req.body;
-
-    try {
-        const result = await db.execute(
-            `INSERT INTO evidence
-            (type, OID, CID, sub_date)
-            VALUES (?, ?, ?, ?)`,
-            [type, OID, CID, sub_date]
-        );
-
-        res.status(201).json({
-            message: "Evidence submitted",
-            EID: result.insertId
-        });
-    } catch (err) {
-        res.status(400).json({ error: err.message });
-    }
-});
-*/
-
 // Read
-
 app.get("/api/evidence", async (req, res) => {
     try {
         const rows = await db.execute(
@@ -89,7 +64,6 @@ app.get("/api/evidence", async (req, res) => {
 });
 
 //Update
-
 app.put("/api/evidence/:id", async (req, res) => {
     const id = req.params.id;
     const { type, OID, CID, sub_date } = req.body;
@@ -121,30 +95,6 @@ app.put("/api/evidence/:id", async (req, res) => {
     }
 });
 
-/*Update before privelage restriction
-app.put("/api/evidence/:id", async (req, res) => {
-    const id = req.params.id;
-    const { type, OID, CID, sub_date } = req.body;
-
-    try {
-        const result = await db.execute(
-            `UPDATE evidence
-             SET type = ?, OID = ?,
-                 CID = ?, sub_date = ?
-             WHERE EID = ?`,
-            [type, OID, CID, sub_date, id]
-        );
-
-        res.json({
-            message: "Update processed",
-            affectedRows: result.affectedRows
-        });
-    } catch (err) {
-        res.status(400).json({ error: err.message });
-    }
-});
-*/
-
 // Delete
 app.delete("/api/evidence/:id", async (req, res) => {
     const id = req.params.id;
@@ -168,7 +118,6 @@ app.delete("/api/evidence/:id", async (req, res) => {
 // CHECKOUT ENDPOINTS
 // ------------------------
 // Create
-
 app.post("/api/checkouts", async (req, res) => {
     const { EID, OID, date_out, date_in } = req.body;
 
@@ -199,28 +148,6 @@ app.post("/api/checkouts", async (req, res) => {
     }
 });
 
-/*Create before adding privelege restriction
-app.post("/api/checkouts", async (req, res) => {
-    const { EID, OID, date_out, date_in } = req.body;
-
-    try {
-        const result = await db.execute(
-            `INSERT INTO checkouts
-            (EID, OID, date_out, date_in)
-            VALUES (?, ?, ?, ?)`,
-            [EID, OID, date_out, date_in || null]
-        );
-
-        res.status(201).json({
-            message: "Checkout submitted",
-            CO_NUM: result.insertId
-        });
-    } catch (err) {
-        res.status(400).json({ error: err.message });
-    }
-});
-*/
-
 // Read
 app.get("/api/checkouts", async (req, res) => {
     try {
@@ -235,7 +162,6 @@ app.get("/api/checkouts", async (req, res) => {
 });
 
 //Update 
-
 app.put("/api/checkouts/:id", async (req, res) => {
     const id = req.params.id;
     const { EID, OID, date_out, date_in } = req.body;
@@ -264,31 +190,6 @@ app.put("/api/checkouts/:id", async (req, res) => {
     }
 });
 
-/*Update before having privelege restriction
-app.put("/api/checkouts/:id", async (req, res) => {
-    const id = req.params.id;
-    const { EID, OID, date_out, date_in } = req.body;
-
-    try {
-        const result = await db.execute(
-            `UPDATE checkouts
-             SET EID = ?, OID = ?,
-                 date_out = ?, date_in = ?
-             WHERE CO_NUM = ?`,
-            [EID, OID, date_out, date_in || null, id]
-        );
-
-        res.json({
-            message: "Update processed",
-            affectedRows: result.affectedRows
-        });
-    } catch (err) {
-        res.status(400).json({ error: err.message });
-    }
-});
-*/
-
-
 // Delete
 app.delete("/api/checkouts/:id", async (req, res) => {
     const id = req.params.id;
@@ -307,7 +208,6 @@ app.delete("/api/checkouts/:id", async (req, res) => {
         res.status(400).json({ error: err.message });
     }
 });
-
 
 // ------------------------
 // OFFICERS ENDPOINTS
